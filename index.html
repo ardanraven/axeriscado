@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axé Riscado | Arte, Fé e Design</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Configurações de Fonte e Estilo -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+        
+        :root {
+            --color-primary: #047857; /* Emerald 700 */
+            --color-secondary: #065f46; /* Emerald 800 */
+            --color-gold: #d4af37;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #fafafa;
+        }
+        
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- Animações Personalizadas --- */
+        
+        /* Risco/Pincelada sendo desenhado */
+        @keyframes draw {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .animate-draw {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: draw 2s ease-out forwards;
+        }
+
+        /* Flutuação Suave */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Aparecer suavemente (Fade In Up) */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0; /* Começa invisível */
+        }
+
+        /* Atrasos na animação */
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-500 { animation-delay: 0.5s; }
+
+        /* Estilo do Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #047857;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased overflow-x-hidden">
+
+    <!-- Navbar Premium -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            
+            <!-- Logo / Brand -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="relative w-10 h-10 flex items-center justify-center">
+                    <div class="absolute inset-0 bg-emerald-100 rounded-full transform group-hover:scale-110 transition-transform duration-500"></div>
+                    <!-- Ícone Pincel Estilizado (SVG) -->
+                    <svg viewBox="0 0 24 24" class="w-6 h-6 text-emerald-800 relative z-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18.375 2.625a3.875 3.875 0 0 0-5.5 5.5l-6.563 6.563a3.375 3.375 0 0 0-.937 1.875l-.75 3.75 3.75-.75a3.375 3.375 0 0 0 1.875-.937l6.563-6.563a3.875 3.875 0 0 0 5.5-5.5Z"/>
+                        <path d="M14.25 6.75l2.25 2.25"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-xl font-serif font-bold text-gray-900 tracking-wide">Axé Riscado</span>
+                    <span class="block text-[0.65rem] uppercase tracking-[0.2em] text-emerald-600 font-bold">Arte & Fé</span>
+                </div>
+            </a>
+
+            <!-- Menu Desktop -->
+            <div class="hidden md:flex items-center space-x-10 text-sm font-semibold tracking-wide text-gray-500">
+                <a href="#sobre" class="hover:text-emerald-700 transition-colors">A ESSÊNCIA</a>
+                <a href="#colecoes" class="hover:text-emerald-700 transition-colors">COLEÇÕES</a>
+                <a href="#atelier" class="hover:text-emerald-700 transition-colors">O ATELIÊ</a>
+                <a href="#depoimentos" class="hover:text-emerald-700 transition-colors">EXPERIÊNCIA</a>
+                <a href="#contato" class="px-6 py-2.5 bg-emerald-800 text-white rounded-full hover:bg-emerald-900 transition-all transform hover:-translate-y-0.5 shadow-lg shadow-emerald-900/20">
+                    CONTATO
+                </a>
+            </div>
+
+            <!-- Botão Mobile -->
+            <button class="md:hidden text-gray-800 p-2" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Menu Mobile Overlay -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white border-t border-gray-100 shadow-xl py-6 px-6 flex flex-col space-y-4 animate-fade-in-up">
+            <a href="#sobre" class="text-gray-800 font-serif text-lg">A Essência</a>
+            <a href="#colecoes" class="text-gray-800 font-serif text-lg">Coleções</a>
+            <a href="#atelier" class="text-gray-800 font-serif text-lg">O Ateliê</a>
+            <a href="#depoimentos" class="text-gray-800 font-serif text-lg">Experiência</a>
+            <a href="#contato" class="text-emerald-700 font-bold">Fale Conosco</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-[#Fdfdfd]">
+        
+        <!-- Elementos Decorativos de Fundo (Animados) -->
+        <div class="absolute top-0 right-0 w-1/2 h-full opacity-5 pointer-events-none">
+             <!-- Padrão Abstrato -->
+             <svg viewBox="0 0 400 400" class="w-full h-full text-emerald-900 animate-spin-slow" style="animation-duration: 60s;">
+                <circle cx="200" cy="200" r="150" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="10 20"/>
+                <circle cx="200" cy="200" r="100" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 10"/>
+             </svg>
+        </div>
+
+        <!-- Folhas Flutuantes -->
+        <div class="absolute top-1/4 left-10 animate-float delay-100 opacity-20">
+            <svg width="60" height="60" viewBox="0 0 24 24" fill="currentColor" class="text-emerald-600">
+                <path d="M12 2C7.5 2 4 6.5 4 10c0 3.87 3.13 7 7 7s7-3.13 7-7c0-3.5-3.5-8-8-8zm0 12c-2.76 0-5-2.24-5-5 0-1.5.5-2.5 1-3.5 1.5 2 3.5 2.5 4 2.5s2.5-.5 4-2.5c.5 1 1 2 1 3.5 0 2.76-2.24 5-5 5z"/>
+            </svg>
+        </div>
+        <div class="absolute bottom-1/4 right-10 animate-float delay-500 opacity-20">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" class="text-emerald-400 rotate-45">
+                <path d="M12 2C7.5 2 4 6.5 4 10c0 3.87 3.13 7 7 7s7-3.13 7-7c0-3.5-3.5-8-8-8zm0 12c-2.76 0-5-2.24-5-5 0-1.5.5-2.5 1-3.5 1.5 2 3.5 2.5 4 2.5s2.5-.5 4-2.5c.5 1 1 2 1 3.5 0 2.76-2.24 5-5 5z"/>
+            </svg>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10 grid md:grid-cols-2 gap-12 items-center">
+            
+            <div class="text-center md:text-left">
+                <div class="animate-fade-in-up delay-100">
+                    <span class="inline-block py-1 px-3 border border-emerald-200 rounded-full text-xs font-bold tracking-widest text-emerald-800 mb-6 bg-emerald-50">
+                        CURITIBA • BOM RETIRO
+                    </span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-bold text-gray-900 leading-[1.1] mb-6 animate-fade-in-up delay-200">
+                    Sua Fé <br>
+                    <span class="relative inline-block text-emerald-800">
+                        Com Arte.
+                        <!-- Risco animado embaixo da palavra -->
+                        <svg class="absolute w-full h-3 -bottom-1 left-0 text-emerald-400" viewBox="0 0 100 10" preserveAspectRatio="none">
+                            <path d="M0 5 Q 50 10 100 5" fill="none" stroke="currentColor" stroke-width="3" class="animate-draw" />
+                        </svg>
+                    </span>
+                </h1>
+                
+                <p class="text-lg text-gray-600 mb-8 max-w-lg leading-relaxed animate-fade-in-up delay-300">
+                    Um espaço onde artigos religiosos tradicionais encontram o design autoral. De imagens sagradas a peças exclusivas criadas em nosso ateliê.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start animate-fade-in-up delay-500">
+                    <a href="#colecoes" class="px-8 py-4 bg-emerald-800 text-white font-bold rounded-lg hover:bg-emerald-900 transition-all shadow-xl shadow-emerald-900/20 flex items-center justify-center gap-2">
+                        Ver Coleções <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                    </a>
+                    <a href="https://wa.me/5541996039573" class="px-8 py-4 bg-white text-emerald-800 border border-emerald-200 font-bold rounded-lg hover:bg-emerald-50 transition-all flex items-center justify-center gap-2">
+                        Atendimento <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Imagem Conceitual / Colagem -->
+            <div class="relative hidden md:block animate-fade-in-up delay-300">
+                <div class="relative z-10 bg-white p-4 shadow-2xl rounded-2xl rotate-2 transform hover:rotate-0 transition-transform duration-700">
+                     <!-- Representação de uma Camiseta/Arte -->
+                     <div class="bg-gray-100 aspect-[3/4] rounded-lg overflow-hidden flex items-center justify-center relative">
+                        <div class="absolute inset-0 opacity-10" style="background-image: url('https://www.transparenttextures.com/patterns/cubes.png')"></div>
+                        <i data-lucide="shirt" class="w-32 h-32 text-emerald-800/20"></i>
+                        <div class="absolute bottom-0 w-full p-6 text-center">
+                            <p class="font-serif text-2xl text-emerald-900 italic">"Proteção"</p>
+                            <p class="text-xs uppercase tracking-widest text-gray-500">Design Exclusivo Axé Riscado</p>
+                        </div>
+                     </div>
+                </div>
+                <!-- Elemento de Fundo do Card -->
+                <div class="absolute top-10 -right-10 w-full h-full border-2 border-emerald-800/20 rounded-2xl -z-10 -rotate-2"></div>
+            </div>
+
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce opacity-50">
+            <i data-lucide="chevrons-down" class="w-6 h-6 text-emerald-800"></i>
+        </div>
+    </section>
+
+    <!-- Seção Sobre / Valores -->
+    <section id="sobre" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-3xl mx-auto text-center mb-20">
+                <i data-lucide="heart-handshake" class="w-10 h-10 text-emerald-600 mx-auto mb-6"></i>
+                <h2 class="text-4xl font-serif text-gray-900 mb-6">Mais que uma loja, um propósito.</h2>
+                <p class="text-xl text-gray-500 font-light leading-relaxed">
+                    A <strong class="text-emerald-800 font-bold">Axé Riscado</strong> nasceu da vontade de unir a tradição religiosa com a beleza da arte contemporânea. Acreditamos que sua fé merece ser representada com qualidade, respeito e originalidade.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-12">
+                <!-- Valor 1 -->
+                <div class="text-center group">
+                    <div class="w-20 h-20 mx-auto bg-emerald-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-emerald-100 transition-colors">
+                        <i data-lucide="brush" class="w-8 h-8 text-emerald-700"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 font-serif">Design Autoral</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        Peças desenhadas à mão, estampas únicas e quadros que você só encontra aqui. Arte feita com fundamento.
+                    </p>
+                </div>
+                <!-- Valor 2 -->
+                <div class="text-center group">
+                    <div class="w-20 h-20 mx-auto bg-emerald-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-emerald-100 transition-colors">
+                        <i data-lucide="star" class="w-8 h-8 text-emerald-700"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 font-serif">Curadoria Premium</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        Selecionamos as melhores imagens, defumadores e materiais. Qualidade é nossa forma de respeito ao sagrado.
+                    </p>
+                </div>
+                <!-- Valor 3 -->
+                <div class="text-center group">
+                    <div class="w-20 h-20 mx-auto bg-emerald-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-emerald-100 transition-colors">
+                        <i data-lucide="coffee" class="w-8 h-8 text-emerald-700"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 font-serif">Acolhimento</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        Um ambiente pensado para você se sentir bem. Atendimento humanizado, sem pressa, no coração do Bom Retiro.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O Ateliê (Destaque Visual) -->
+    <section id="atelier" class="py-24 bg-emerald-900 relative overflow-hidden text-white">
+        <!-- Fundo decorativo -->
+        <div class="absolute inset-0 opacity-10" style="background-image: url('https://www.transparenttextures.com/patterns/wood-pattern.png');"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 flex flex-col md:flex-row items-center gap-16">
+            <div class="md:w-1/2">
+                <span class="text-emerald-300 tracking-widest uppercase text-sm font-bold mb-2 block">Exclusividade</span>
+                <h2 class="text-5xl font-serif font-bold mb-6">O Ateliê</h2>
+                <div class="w-20 h-1 bg-emerald-500 mb-8"></div>
+                <p class="text-emerald-100 text-lg leading-relaxed mb-8">
+                    Nossa loja integra um ateliê criativo. É aqui que nascem as estampas das nossas camisetas e os traços dos nossos quadros.
+                    <br><br>
+                    Personalize sua fé. Tem uma ideia para um quadro ou precisa de uma lembrança especial para sua casa de santo? Nós criamos.
+                </p>
+                <a href="https://wa.me/5541996039573" class="inline-flex items-center gap-3 border border-emerald-400 text-emerald-100 px-8 py-3 rounded hover:bg-emerald-800 transition-colors uppercase text-sm tracking-widest font-bold">
+                    Solicitar Orçamento <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+            
+            <div class="md:w-1/2 relative">
+                <!-- Grid de Fotos Abstratas (CSS Only) -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="aspect-square bg-emerald-800 rounded-lg flex items-center justify-center border border-emerald-700 hover:bg-emerald-700 transition-colors">
+                        <div class="text-center p-4">
+                            <i data-lucide="pen-tool" class="w-8 h-8 mx-auto mb-2 text-emerald-300"></i>
+                            <span class="text-xs uppercase tracking-widest">Processo Criativo</span>
+                        </div>
+                    </div>
+                    <div class="aspect-square bg-white text-emerald-900 rounded-lg flex items-center justify-center transform translate-y-8 shadow-2xl">
+                        <div class="text-center p-4">
+                            <i data-lucide="shirt" class="w-10 h-10 mx-auto mb-2"></i>
+                            <span class="font-serif text-lg font-bold">Vestuário</span>
+                        </div>
+                    </div>
+                    <div class="aspect-square bg-emerald-700 rounded-lg flex items-center justify-center transform -translate-y-8 opacity-80">
+                         <div class="text-center p-4">
+                            <i data-lucide="frame" class="w-8 h-8 mx-auto mb-2 text-white"></i>
+                            <span class="text-xs uppercase tracking-widest text-white">Decoração</span>
+                        </div>
+                    </div>
+                    <div class="aspect-square bg-emerald-800/50 rounded-lg flex items-center justify-center border border-emerald-700">
+                         <div class="text-center p-4">
+                            <i data-lucide="lightbulb" class="w-8 h-8 mx-auto mb-2 text-emerald-300"></i>
+                            <span class="text-xs uppercase tracking-widest">Sob Medida</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coleções / Produtos -->
+    <section id="colecoes" class="py-24 bg-[#fafafa]">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                <div>
+                    <h2 class="text-4xl font-serif text-gray-900 mb-2">Nossas Coleções</h2>
+                    <p class="text-gray-500">Tudo o que você precisa, com a qualidade que você merece.</p>
+                </div>
+                <div class="hidden md:block">
+                     <a href="https://wa.me/5541996039573" class="text-emerald-800 hover:text-emerald-600 font-bold flex items-center gap-2">
+                        Ver Catálogo Completo <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                     </a>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-2xl transition-all duration-300 group cursor-pointer border border-transparent hover:border-emerald-100">
+                    <div class="flex justify-between items-start mb-6">
+                        <i data-lucide="image" class="w-10 h-10 text-emerald-800"></i>
+                        <span class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 font-serif text-gray-900">Imagens Sacras</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed mb-4">Gesso, resina e pó de mármore. Acabamento impecável e durabilidade.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-2xl transition-all duration-300 group cursor-pointer border border-transparent hover:border-emerald-100">
+                    <div class="flex justify-between items-start mb-6">
+                        <i data-lucide="flame" class="w-10 h-10 text-emerald-800"></i>
+                        <span class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 font-serif text-gray-900">Velas & Rituais</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed mb-4">Velas de 7 dias, palito, coloridas e aromáticas. Incensos e defumação.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-2xl transition-all duration-300 group cursor-pointer border border-transparent hover:border-emerald-100">
+                    <div class="flex justify-between items-start mb-6">
+                        <i data-lucide="shirt" class="w-10 h-10 text-emerald-800"></i>
+                        <span class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 font-serif text-gray-900">Vestuário</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed mb-4">Camisetas com estampas exclusivas Axé Riscado e roupas brancas.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-2xl transition-all duration-300 group cursor-pointer border border-transparent hover:border-emerald-100">
+                    <div class="flex justify-between items-start mb-6">
+                        <i data-lucide="hammer" class="w-10 h-10 text-emerald-800"></i>
+                        <span class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 font-serif text-gray-900">Ferramentas</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed mb-4">Alguidares, quartinhas, ferramentas de orixá e itens de fundamento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos (Social Proof) -->
+    <section id="depoimentos" class="py-24 bg-white border-y border-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <div class="flex justify-center items-center gap-2 mb-4">
+                    <i data-lucide="star" class="w-5 h-5 fill-emerald-500 text-emerald-500"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-emerald-500 text-emerald-500"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-emerald-500 text-emerald-500"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-emerald-500 text-emerald-500"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-emerald-500 text-emerald-500"></i>
+                </div>
+                <h2 class="text-3xl font-serif text-gray-900">5 Estrelas no Google</h2>
+                <p class="text-gray-500 mt-2">Veja o que dizem nossos 55 clientes avaliados.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Review 1 -->
+                <div class="bg-gray-50 p-8 rounded-2xl relative">
+                    <i data-lucide="quote" class="absolute top-8 right-8 text-emerald-200 w-8 h-8 fill-emerald-200"></i>
+                    <p class="text-gray-700 italic text-lg mb-6 leading-relaxed">
+                        "Atendimento excelente, grande variedade de produtos e preço ótimo!!! Eles tem design próprio de quadros e camisetas, é tudo muito diferenciado."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-emerald-800 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                            C
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-900">Cliente Satisfeito</p>
+                            <p class="text-xs text-gray-500 uppercase tracking-wider">Avaliação Google</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-gray-50 p-8 rounded-2xl relative">
+                    <i data-lucide="quote" class="absolute top-8 right-8 text-emerald-200 w-8 h-8 fill-emerald-200"></i>
+                    <p class="text-gray-700 italic text-lg mb-6 leading-relaxed">
+                        "Melhor loja de artigos religiosos de Curitiba! Loja aconchegante, ótimo atendimento e com novidades lindas."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-emerald-800 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                            K
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-900">Kalline Carvalho</p>
+                            <p class="text-xs text-gray-500 uppercase tracking-wider">Local Guide</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato & Mapa -->
+    <section id="contato" class="py-24 bg-[#0a2f23] text-white">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                
+                <div>
+                    <h2 class="text-4xl font-serif mb-8">Venha nos visitar</h2>
+                    
+                    <div class="space-y-8">
+                        <div class="flex items-start gap-6">
+                            <div class="p-3 bg-emerald-800/50 rounded-lg border border-emerald-700">
+                                <i data-lucide="map-pin" class="w-6 h-6 text-emerald-300"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-1">Endereço</h3>
+                                <p class="text-emerald-100 font-light">Av. Desembargador Hugo Simas, 1856<br>Bom Retiro, Curitiba - PR</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-6">
+                            <div class="p-3 bg-emerald-800/50 rounded-lg border border-emerald-700">
+                                <i data-lucide="phone" class="w-6 h-6 text-emerald-300"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-1">Contato</h3>
+                                <p class="text-emerald-100 font-light">(41) 99603-9573</p>
+                                <a href="https://wa.me/5541996039573" class="text-emerald-400 text-sm hover:text-white transition-colors underline mt-1 block">Chamar no WhatsApp</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-6">
+                            <div class="p-3 bg-emerald-800/50 rounded-lg border border-emerald-700">
+                                <i data-lucide="clock" class="w-6 h-6 text-emerald-300"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-1">Funcionamento</h3>
+                                <p class="text-emerald-100 font-light">Segunda a Sábado<br>Aberto até as 18:00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-12">
+                        <a href="https://maps.google.com/?q=Av.+Desembargador+Hugo+Simas,+1856+-+Bom+Retiro,+Curitiba+-+PR" target="_blank" class="bg-white text-emerald-900 px-8 py-4 rounded-lg font-bold hover:bg-emerald-50 transition-colors inline-flex items-center gap-2">
+                            Abrir no Google Maps <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Ilustração Mapa Abstrato -->
+                <div class="relative h-[400px] bg-[#0d3b2c] rounded-2xl overflow-hidden border border-emerald-800 flex items-center justify-center group cursor-pointer">
+                    <!-- Grid Pattern -->
+                    <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(#10b981 1px, transparent 1px), linear-gradient(90deg, #10b981 1px, transparent 1px); background-size: 40px 40px;"></div>
+                    
+                    <!-- Marcador Animado -->
+                    <div class="relative z-10 flex flex-col items-center group-hover:-translate-y-2 transition-transform duration-500">
+                        <div class="w-4 h-4 bg-emerald-500 rounded-full animate-ping absolute top-4 opacity-75"></div>
+                        <div class="bg-emerald-600 p-4 rounded-full shadow-[0_0_30px_rgba(16,185,129,0.4)] border-4 border-[#0a2f23] relative z-10">
+                            <i data-lucide="map-pin" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <div class="mt-4 bg-white text-emerald-900 px-6 py-2 rounded-full font-bold shadow-xl">
+                            Axé Riscado
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-12 border-t border-gray-100">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center">
+                    <svg viewBox="0 0 24 24" class="w-4 h-4 text-emerald-800" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.375 2.625a3.875 3.875 0 0 0-5.5 5.5l-6.563 6.563a3.375 3.375 0 0 0-.937 1.875l-.75 3.75 3.75-.75a3.375 3.375 0 0 0 1.875-.937l6.563-6.563a3.875 3.875 0 0 0 5.5-5.5Z"/></svg>
+                </div>
+                <span class="font-serif font-bold text-lg text-gray-900">Axé Riscado</span>
+            </div>
+            
+            <div class="text-gray-500 text-sm">
+                &copy; 2024 Axé Riscado. Todos os direitos reservados.
+            </div>
+
+            <div class="flex gap-4">
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 hover:bg-emerald-600 hover:text-white transition-all">
+                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 hover:bg-emerald-600 hover:text-white transition-all">
+                    <i data-lucide="facebook" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script de Inicialização -->
+    <script>
+        lucide.createIcons();
+
+        // Efeito de Scroll na Navbar
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
